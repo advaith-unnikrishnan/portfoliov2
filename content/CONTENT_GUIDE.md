@@ -1,27 +1,22 @@
-# Homepage content
+# Site content
 
 Edit `content/site.js`. It contains public information only. Never store secrets here.
 
 - `site`: name, production URL, title and description; shared by metadata, sitemap and JSON-LD.
-- `profile`: full name, two-part greeting, headline, short bio, portrait path and alt text, location. Positioning is **early-stage investor at Y0**, confirmed by Advaith.
-- `hero.cta`: main contact button label. It sends funding enquiries to `contact.workEmail`.
-- `work`: short heading and one-sentence description.
-- `founderChallenge`: enabled flag, headline, description, encoded email subject/body, pitch/application labels and process clarification.
-- `investing`: organization, organization website, focus and the official funding application URL.
-- `contact`: work and optional personal email.
-- `socials`: LinkedIn, X and GitHub. Empty/invalid links are omitted. Substack is hidden for this release.
-- `features`: homepage-only status, future route intentions, founder challenge visibility.
-- `analytics.measurementId`: existing public GA4 identifier. No Clarity ID or session-recording integration.
+- `profile`: full name, headline, portrait path and alt text, location. Positioning: **on the early-stage investments team at Y0**, working with the partners (not a partner).
+- `investing`: organization, website and the official funding application URL.
+- `contact.email`: the only public address, `mail@advaith.co`. The Y0 work address is deliberately not on the site.
+- `socials`: LinkedIn, X, Instagram, GitHub, Substack. Empty/invalid links are omitted; each shows as an icon in the footer (`components/home/BrandIcon.js`).
 
-`components/home/Homepage.js` contains Hero, Work, FounderChallenge and Connect. The writing section has been removed. `ThemeToggle.js` follows system preference initially, supports manual light/dark selection and remembers it locally. Theme tokens and responsive rules live in `app/globals.css`.
+Home copy lives in `app/page.js`; the shared header, nav (about, journey, workspace) and footer in `components/home/SiteFrame.js`. Journey entries live in `app/components/JourneyTimeline.js`. All styling is one system in `app/globals.css` (tokens at the top, light and dark). The site is lowercase by design (`.frame { text-transform: lowercase }`).
 
-The public routes remain restricted by `content/routing.mjs`, `next.config.mjs` and `middleware.js`. Disable the authoritative `homepageOnly` switch only after reviewing the preserved pages. Adding a new public image requires updating the exact asset allowlist and redirect exclusions. Existing posts and legacy page components remain intact.
+The blog is hidden: `/blog` and its posts are out of `content/routing.mjs`, so they redirect home; the posts stay in `posts/`. To bring it back, add the routes to `publicPages` and link it from the nav. Adding a new public image requires adding it to `publicAssets`.
 
 ## Analytics
 
 `SiteAnalytics.js` loads Google Analytics and Vercel Analytics without a popup. It respects browser Do Not Track. Microsoft Clarity and Speed Insights are not mounted. There is no consent preference control or inferred visitor consent.
 
-Custom event: `contact_click`, with `link_id` and `link_kind` only. Stable IDs: `hero_email`, `founder_challenge`, `fund_application`, `personal_email`, `social_linkedin`, `social_twitter`, `social_github`, `organization`. Kinds: `email`, `founder_challenge`, `application`, `social`, `outbound`. Do not include emails, founder messages, video links or URL queries in event properties.
+Custom event: `contact_click`, with `link_id` and `link_kind` only. Stable IDs: `home_fund_application`, `explore_y0`, `home_feedback_email`, `footer_email`, `footer_fund_application`, `social_<network>`. Kinds: `email`, `application`, `social`, `outbound`. Do not include emails, founder messages, video links or URL queries in event properties.
 
 One GA4 config initialization sends the initial page view. No additional route page-view watcher. Account-side enhanced measurement and live dashboard ingestion need separate verification. Automatic analytics loading does not itself establish privacy/consent compliance; review requirements before publication.
 

@@ -1,223 +1,283 @@
-import { CalendarDays } from "lucide-react";
-import React from "react";
-const Link = (props) => <a {...props} />;
+"use client";
 
-const JourneyTimeline = () => {
-  const journeyEvents = [
-    { date: "Now", text: "Investing in early-stage startups at Y0." },
-    {
-      date: "October 2024",
-      text: (
-        <>
-          Launched a newsletter,{" "}
-          <Link
-            href="https://kuriousjobs.substack.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            'kurious opportunities'
-          </Link>
-          , to share curated opportunities every wednesday.
-        </>
-      ),
-    },
-    {
-      date: "May 2024",
-      text: (
-        <>
-          Launched a podcast,{" "}
-          <Link
-            href="https://kuriouskathakal.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            'kurious kathakal'
-          </Link>
-          , to share stories of amazing individuals in tech from Kerala.
-        </>
-      ),
-    },
-    {
-      date: "January 2024",
-      text: (
-        <>
-          Joined{" "}
-          <Link
-            href="https://www.stoaschool.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Stoa's alt MBA
-          </Link>{" "}
-          to learn more about business fundamentals.
-        </>
-      ),
-    },
-    {
-      date: "December 2023",
-      text: "Departed from Figma after a fulfilling journey, despite the mishaps during the Adobe acquisition fiasco, to explore what's next?",
-    },
-    {
-      date: "November 2023",
-      text: (
-        <>
-          Consulted for friends at{" "}
-          <Link
-            href="https://hoppscotch.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Hoppscotch
-          </Link>{" "}
-          on community building, marketing, and DevRel setup.
-        </>
-      ),
-    },
-    {
-      date: "June 2023",
-      text: "Concluded a long journey at TinkerHub and left the role, but I continue to contribute as a volunteer to the community.",
-    },
-    {
-      date: "September 2021",
-      text: "After a conversation with Nadia, she hired me as the Regional Lead to build and scale the Friends of Figma program in India.",
-    },
-    {
-      date: "August 2021",
-      text: (
-        <>
-          Joined{" "}
-          <Link
-            href="https://tinkerhub.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            TinkerHub
-          </Link>{" "}
-          to lead learning initiatives—an opportunity to expand what I was doing
-          at GDSC on a larger scale and impact in Kerala
-        </>
-      ),
-    },
-    {
-      date: "August 2021",
-      text: (
-        <>
-          Sent a cold email to{" "}
-          <Link
-            href="https://www.linkedin.com/in/nadiahussain/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Nadia
-          </Link>{" "}
-          with ideas on enhancing and scaling the{" "}
-          <Link
-            href="https://friends.figma.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Friends of Figma
-          </Link>{" "}
-          program in India.
-        </>
-      ),
-    },
-    {
-      date: "May 2021",
-      text: (
-        <>
-          Launched a mentorship platform,{" "}
-          <Link
-            href="https://www.producthunt.com/products/mendor-space"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            mendor.space
-          </Link>
-          . It attracted a few users but didn't scale as expected.
-        </>
-      ),
-    },
-    {
-      date: "February 2021",
-      text: (
-        <>
-          <Link
-            href="https://ingress-hack.devfolio.co/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            IngressHack
-          </Link>
-          . Raised over $150k in sponsorships through cold emailing for the
-          first hackathon in Kerala sponsored by Figma, O’Reilly Media, and
-          DigitalOcean.
-        </>
-      ),
-    },
-    {
-      date: "September 2020",
-      text: "Fast forward, got selected as GDSC Lead; building a community and managing a team in a completely virtual environment transformed me",
-    },
-    {
-      date: "June 2019",
-      text: (
-        <>
-          Met{" "}
-          <Link
-            href="https://www.linkedin.com/in/aravind1444/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Aravind
-          </Link>
-          , a mentor who became like a brother; joined GDSC as a community
-          organizer
-        </>
-      ),
-    },
-    {
-      date: "April 2019",
-      text: (
-        <>
-          Participated in my first hackathon, escaped tutorial hell, won it, and
-          started{" "}
-          <Link
-            href="https://wiki.advaith.co/journey/hack.io"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            hack.io
-          </Link>
-        </>
-      ),
-    },
-    {
-      date: "January 2019",
-      text: 'Published a Google Action "Mischief Managed," and fell in love with the process of building things',
-    },
-    {
-      date: "October 2018",
-      text: "Attended my first tech event, ML by Google; didn't learn much but enjoyed the pizza",
-    },
-    { date: "June 2018", text: "Gained proper internet access" },
-  ];
+import { useState } from "react";
+import {
+  Briefcase,
+  ChevronDown,
+  Code2,
+  GraduationCap,
+  Handshake,
+  LogOut,
+  Mail,
+  Mic,
+  Newspaper,
+  Pizza,
+  Rocket,
+  Sprout,
+  Trophy,
+  Users,
+  Wifi,
+} from "lucide-react";
 
+// Adapted from 21st.dev's "Timeline" (Codehagen): a dated rail with icon dots
+// and a show-more toggle, rebuilt in plain CSS and grouped by year.
+const L = ({ href, children }) => <a href={href}>{children}</a>;
+
+const years = [
+  {
+    year: "now",
+    events: [
+      {
+        icon: Sprout,
+        now: true,
+        text: (
+          <>
+            on the early-stage investments team at{" "}
+            <L href="https://y0.co">y0</L>, meeting pre-seed founders and
+            working with the partners on which companies we back.
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    year: "2024",
+    events: [
+      {
+        month: "October",
+        icon: Newspaper,
+        text: (
+          <>
+            launched a newsletter,{" "}
+            <L href="https://kuriousjobs.substack.com">
+              ‘kurious opportunities’
+            </L>
+            , to share curated opportunities every wednesday.
+          </>
+        ),
+      },
+      {
+        month: "May",
+        icon: Mic,
+        text: (
+          <>
+            launched a podcast,{" "}
+            <L href="https://kuriouskathakal.com">‘kurious kathakal’</L>, to
+            share stories of amazing people in tech from kerala.
+          </>
+        ),
+      },
+      {
+        month: "January",
+        icon: GraduationCap,
+        text: (
+          <>
+            joined <L href="https://www.stoaschool.com/">stoa’s alt mba</L> to
+            learn business fundamentals.
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    year: "2023",
+    events: [
+      {
+        month: "December",
+        icon: LogOut,
+        text: "left figma after a fulfilling run, through the adobe acquisition saga, to explore what’s next.",
+      },
+      {
+        month: "November",
+        icon: Handshake,
+        text: (
+          <>
+            consulted for friends at{" "}
+            <L href="https://hoppscotch.com/">hoppscotch</L> on community
+            building, marketing and devrel.
+          </>
+        ),
+      },
+      {
+        month: "June",
+        icon: Users,
+        text: "wrapped up a long run at tinkerhub; i still volunteer with the community.",
+      },
+    ],
+  },
+  {
+    year: "2021",
+    events: [
+      {
+        month: "September",
+        icon: Briefcase,
+        text: "after a conversation with nadia, she hired me as regional lead to build and scale friends of figma in india.",
+      },
+      {
+        month: "August",
+        icon: Users,
+        text: (
+          <>
+            joined <L href="https://tinkerhub.org/">tinkerhub</L> to lead
+            learning initiatives, taking what i did at gdsc to all of kerala.
+          </>
+        ),
+      },
+      {
+        month: "August",
+        icon: Mail,
+        text: (
+          <>
+            sent a cold email to{" "}
+            <L href="https://www.linkedin.com/in/nadiahussain/">nadia</L> with
+            ideas to grow the{" "}
+            <L href="https://friends.figma.com/">friends of figma</L> program in
+            india.
+          </>
+        ),
+      },
+      {
+        month: "May",
+        icon: Rocket,
+        text: (
+          <>
+            launched a mentorship platform,{" "}
+            <L href="https://www.producthunt.com/products/mendor-space">
+              mendor.space
+            </L>
+            . it found a few users but didn’t scale.
+          </>
+        ),
+      },
+      {
+        month: "February",
+        icon: Trophy,
+        text: (
+          <>
+            raised over $150k in sponsorships by cold email for{" "}
+            <L href="https://ingress-hack.devfolio.co/">ingresshack</L>, the
+            first hackathon in kerala backed by figma, o’reilly media and
+            digitalocean.
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    year: "2020",
+    events: [
+      {
+        month: "September",
+        icon: Users,
+        text: "became gdsc lead; building a community and leading a team fully online changed me.",
+      },
+    ],
+  },
+  {
+    year: "2019",
+    events: [
+      {
+        month: "June",
+        icon: Handshake,
+        text: (
+          <>
+            met <L href="https://www.linkedin.com/in/aravind1444/">aravind</L>
+            , a mentor who became like a brother, and joined gdsc as a
+            community organiser.
+          </>
+        ),
+      },
+      {
+        month: "April",
+        icon: Trophy,
+        text: (
+          <>
+            entered my first hackathon, escaped tutorial hell, won it and
+            started <L href="https://wiki.advaith.co/journey/hack.io">hack.io</L>
+            .
+          </>
+        ),
+      },
+      {
+        month: "January",
+        icon: Code2,
+        text: "published a google action, ‘mischief managed’, and fell in love with building things.",
+      },
+    ],
+  },
+  {
+    year: "2018",
+    events: [
+      {
+        month: "October",
+        icon: Pizza,
+        text: "went to my first tech event, ml by google. didn’t learn much, enjoyed the pizza.",
+      },
+      {
+        month: "June",
+        icon: Wifi,
+        text: "got proper internet access.",
+      },
+    ],
+  },
+];
+
+const shownYears = 3;
+const monthNumber = (month) =>
+  String(new Date(`${month} 1, 2000`).getMonth() + 1).padStart(2, "0");
+
+function Year({ year, events }) {
   return (
-    // Adapted from 21st.dev's Experience Timeline (timeline-01).
-    <ol className="experience-timeline">
-      {journeyEvents.map((event, index) => (
-        <li key={index}>
-          <div className="timeline-card">
-            <h2>
-              <CalendarDays size={15} aria-hidden="true" /> {event.date}
-            </h2>
-            <p>{event.text}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
+    <section className="year" aria-label={year}>
+      <h2 className="year-label">{year}</h2>
+      <ol className="events">
+        {events.map(({ month, icon: Icon, text, now }, i) => (
+          <li className={now ? "event event-now" : "event"} key={i}>
+            <span className="event-dot" aria-hidden="true">
+              <Icon size={14} strokeWidth={1.75} />
+            </span>
+            <p className="event-date">
+              {month ? (
+                <time dateTime={`${year}-${monthNumber(month)}`}>{month}</time>
+              ) : (
+                "today"
+              )}
+            </p>
+            <p className="event-text">{text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
-};
+}
 
-export default JourneyTimeline;
+export default function JourneyTimeline() {
+  const [showAll, setShowAll] = useState(false);
+  const recent = years.slice(0, shownYears);
+  const earlier = years.slice(shownYears);
+  const range = `${earlier[earlier.length - 1].year}–${earlier[0].year}`;
+  return (
+    <div className="timeline">
+      {recent.map((y) => (
+        <Year key={y.year} {...y} />
+      ))}
+      <div id="early-years" hidden={!showAll}>
+        {earlier.map((y) => (
+          <Year key={y.year} {...y} />
+        ))}
+      </div>
+      <p className="timeline-more">
+        <button
+          type="button"
+          className="button button-quiet"
+          aria-expanded={showAll}
+          aria-controls="early-years"
+          onClick={() => setShowAll(!showAll)}
+        >
+          {showAll ? "show less" : `the early years, ${range}`}
+          <ChevronDown size={17} aria-hidden="true" />
+        </button>
+      </p>
+    </div>
+  );
+}

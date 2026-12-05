@@ -7,6 +7,9 @@ const redirected = [
   "/unknown",
   "/unknown.html",
   "/blog/missing-article/",
+  "/blog",
+  "/blog/twentyfive",
+  "/blog/lookingbackatdsc",
   "/.env",
   "/posts/twentyfive.md",
   "/site.webmanifest",
@@ -34,13 +37,10 @@ for (const path of redirected) {
 for (const path of [
   "/",
   "/about",
-  "/blog",
-  "/blog/twentyfive",
-  "/blog/lookingbackatdsc",
   "/projects",
   "/journey",
   "/workspace",
-  "/images/workspace.png",
+  "/images/workspace.jpg",
   "/favicon.ico",
   "/advaith.JPG",
   "/portrait-sketch.jpg",
@@ -58,6 +58,7 @@ for (const path of [
 }
 for (const path of [
   "/api/test",
+  "/api/weather",
   "/_next/image?url=%2Fimages%2Fblog%2Fgraduation.jpg&w=640&q=75",
 ]) {
   assert.ok(
@@ -68,10 +69,16 @@ for (const path of [
   );
 }
 const sitemap = await (await fetch(base + "/sitemap.xml")).text();
-assert.equal((sitemap.match(/<loc>/g) || []).length, 8);
+assert.equal((sitemap.match(/<loc>/g) || []).length, 5);
+assert.ok(!sitemap.includes("/blog"));
 assert.ok(sitemap.includes("https://advaith.co/"));
 const html = await (await fetch(base)).text();
-assert.ok(html.includes("I invest in early-stage startups at Y0."));
+assert.ok(html.includes("early-stage investments team at"));
+assert.ok(!html.includes("advaith@y0.co"), "Y0 work email must stay private");
+assert.ok(html.includes("mail@advaith.co"));
+assert.ok(!html.includes('href="/blog"'), "Blog links must stay hidden");
+for (const page of ["/journey", "/workspace"])
+  assert.ok(html.includes(`href="${page}"`), `${page} missing from nav`);
 assert.ok(!html.includes("India Regional Lead"));
 assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
 assert.ok(html.includes("application/ld+json"));
@@ -88,5 +95,5 @@ assert.ok(!html.includes("clarity.ms"));
 assert.ok(html.includes("https://advaithu.substack.com/"));
 assert.ok(html.includes("Switch to dark mode"));
 console.log(
-  `PASS: ${redirected.length} paths × 3 request types, 18 public pages and assets, API/image isolation, sitemap and metadata`,
+  `PASS: ${redirected.length} paths × 3 request types, public pages and assets, API/image isolation, sitemap and metadata`,
 );

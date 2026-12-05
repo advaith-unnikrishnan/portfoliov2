@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 const companies = [
-  ["Now", [["Y0", c.investing.organizationUrl, "Early-stage investing"]]],
+  ["Now", [["Y0", c.investing.organizationUrl, "Early-stage investments team"]]],
   [
     "Worked at",
     [
@@ -47,19 +47,21 @@ const companyLogos = {
 export default function About() {
   return (
     <SiteFrame current="/about">
-      <h1>About me.</h1>
-      <p className="about-location">{c.profile.location}</p>
-      <p className="page-lead">
+      <h1>about me.</h1>
+      <p className="page-meta">{c.profile.location}</p>
+      <p className="lead">
         i’m an engineer by degree, but i’m a{" "}
         <a href="https://fs.blog/generalized-specialist/">
           generalized specialist
         </a>{" "}
-        in work. i took a career break in early 2024 to pivot things. i now work
-        in investments at <a href={c.investing.organizationUrl}>y0</a>.
+        in work. i took a career break in early 2024 to pivot things. i’m now on
+        the early-stage investments team at{" "}
+        <a href={c.investing.organizationUrl}>y0</a>, working with the
+        partners on which pre-seed companies we back.
       </p>
-      <section className="portfolio-section">
+      <section className="section">
         <h2>A bit about the way I think and work</h2>
-        <ul className="principle-list">
+        <ul className="list">
           <li>
             <strong>The why behind the work is what keeps me going.</strong>
           </li>
@@ -78,22 +80,22 @@ export default function About() {
           </li>
         </ul>
       </section>
-      <section className="portfolio-section">
+      <section className="section">
         <h2>Companies I’ve worked with</h2>
-        <div className="company-ledger">
+        <div className="ledger">
           {companies.map(([label, entries]) => (
-            <div className="company-row" key={label}>
+            <div className="ledger-row" key={label}>
               <h3>{label}</h3>
               <ul>
                 {entries.map(([name, href, role]) => (
                   <li key={name}>
-                    <a href={href}>
+                    <a href={href} className="ledger-link">
                       <Image
                         className="company-logo"
                         src={`/images/logos/${companyLogos[name]}.svg`}
                         alt=""
-                        width={64}
-                        height={48}
+                        width={28}
+                        height={28}
                         unoptimized
                       />
                       {name === "Y0" ? "y0" : name}
@@ -107,9 +109,9 @@ export default function About() {
           ))}
         </div>
       </section>
-      <section className="portfolio-section">
+      <section className="section">
         <h2>Notable things so far</h2>
-        <ul className="principle-list">
+        <ul className="list">
           <li>
             collaborated with <strong>unni</strong>, the founder of{" "}
             <a href="https://othor.ai/">othor ai</a>, to raise a{" "}
@@ -124,7 +126,7 @@ export default function About() {
             Scaled the{" "}
             <a href="https://friends.figma.com/">friends of Figma program</a> to{" "}
             <strong>
-              <span className="growth-multiplier">4X</span> in India over two
+              <span className="upper">4x</span> in India over two
               years
             </strong>
             . It was fun to solve these challenges in COVID times.

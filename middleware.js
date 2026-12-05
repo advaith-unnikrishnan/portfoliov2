@@ -6,7 +6,6 @@ export function middleware(request) {
     if (!publicAssets.includes(searchParams.get("url")))
       return new NextResponse(null, { status: 404 });
   }
-  if (pathname === "/api/weather") return NextResponse.next();
   if (pathname.startsWith("/api/") || pathname === "/api")
     return new NextResponse(null, { status: 404 });
   if (

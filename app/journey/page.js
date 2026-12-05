@@ -9,7 +9,12 @@ export const metadata = {
 export default function Journey() {
   return (
     <SiteFrame current="/journey">
-      <h1>Journey.</h1>
+      <h1>journey.</h1>
+      <p className="lead">
+        how a kid who got proper internet in 2018 ended up meeting founders for
+        a living: hackathons, communities, figma, and now the early-stage
+        investments team at y0.
+      </p>
       <JourneyTimeline />
     </SiteFrame>
   );

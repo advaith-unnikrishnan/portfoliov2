@@ -8,8 +8,8 @@ export default function Image() {
     (
       <div
         style={{
-          background: "#f6f3eb",
-          color: "#232622",
+          background: "#f7f0e6",
+          color: "#2a2622",
           width: "100%",
           height: "100%",
           display: "flex",
@@ -21,22 +21,22 @@ export default function Image() {
         <div style={{ fontSize: 25 }}>advaith.co</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
-            style={{ fontSize: 105, color: "#2445d8", letterSpacing: "-6px" }}
+            style={{ fontSize: 105, color: "#2a2622", letterSpacing: "-4px" }}
           >
-            {c.profile.name}
+            {c.profile.name.toLowerCase()}
           </div>
           <div style={{ fontSize: 40, marginTop: 20 }}>
-            {c.profile.headline}
+            {c.profile.headline.toLowerCase()}
           </div>
         </div>
         <div
           style={{
             fontSize: 24,
-            borderTop: "1px solid #c8cabb",
+            borderTop: "1px solid #e0d3c0",
             paddingTop: 25,
           }}
         >
-          {c.investing.focus.join("  /  ")}
+          {"pre-seed  /  software  /  y0.co"}
         </div>
       </div>
     ),

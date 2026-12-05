@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import SiteFrame from "../../../components/home/SiteFrame";
 
 export default function Workspace() {
@@ -157,27 +158,32 @@ export default function Workspace() {
 
   return (
     <SiteFrame current="/workspace">
-      <h1>Workspace.</h1>
-      <p className="page-lead">
-        My desk setup and the tools I use to work and make things.
+      <h1>workspace.</h1>
+      <p className="lead">
+        my desk, and the tools i use to work, record and make things.
       </p>
-      <Image
-        src="/images/workspace.png"
-        alt="My desk setup"
-        width={800}
-        height={500}
-        className="workspace-photo"
-      />
-      <section className="portfolio-section">
-        <h2>Tool stack</h2>
-        <div className="tool-grid">
+      <figure className="photo">
+        <Image
+          src="/images/workspace.jpg"
+          alt="Advaith’s desk: a white BenQ monitor with a One Piece wallpaper, a MacBook on a vertical stand, a Logitech keyboard, a Magic Trackpad, a Luffy figure and a desk lamp"
+          width={1800}
+          height={1350}
+          sizes="(max-width: 800px) 100vw, 760px"
+        />
+      </figure>
+      <section className="section">
+        <h2>tool stack</h2>
+        <div className="ledger">
           {tools.map(({ category, items }) => (
-            <div className="tool-group" key={category}>
+            <div className="ledger-row" key={category}>
               <h3>{category}</h3>
               <ul>
                 {items.map(({ name, description, link }) => (
                   <li key={name}>
-                    <a href={link}>{name}</a>
+                    <a href={link} className="ledger-link">
+                      {name}
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
                     <span>{description}</span>
                   </li>
                 ))}
@@ -186,9 +192,9 @@ export default function Workspace() {
           ))}
         </div>
       </section>
-      <section className="portfolio-section">
-        <h2>On the desk</h2>
-        <ul className="portfolio-list">
+      <section className="section">
+        <h2>on the desk</h2>
+        <ul className="list desk">
           {thingsOnDesk.map(({ name, link }) => (
             <li key={name}>
               <a href={link}>{name}</a>

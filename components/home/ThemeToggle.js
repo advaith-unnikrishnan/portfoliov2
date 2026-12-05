@@ -26,6 +26,12 @@ export default function ThemeToggle() {
   function toggle() {
     const next = dark ? "light" : "dark";
     document.documentElement.dataset.theme = next;
+    // Keep the browser chrome in step with a manual choice.
+    document
+      .querySelectorAll('meta[name="theme-color"]')
+      .forEach((meta) =>
+        meta.setAttribute("content", next === "dark" ? "#191613" : "#f7f0e6"),
+      );
     try {
       localStorage.setItem("theme", next);
     } catch {}

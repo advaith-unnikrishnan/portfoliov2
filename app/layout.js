@@ -1,6 +1,25 @@
 import "./globals.css";
+import { Libre_Franklin, Source_Serif_4 } from "next/font/google";
 import SiteAnalytics from "../components/home/SiteAnalytics";
 import { siteConfig as c } from "../content/site";
+const serif = Source_Serif_4({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
+const sans = Libre_Franklin({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+export const viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f0e6" },
+    { media: "(prefers-color-scheme: dark)", color: "#191613" },
+  ],
+};
 export const metadata = {
   metadataBase: new URL(c.site.url),
   title: c.site.title,
@@ -29,7 +48,11 @@ export const metadata = {
 };
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${serif.variable} ${sans.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{

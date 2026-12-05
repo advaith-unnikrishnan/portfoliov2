@@ -4,14 +4,11 @@ export const publicPages = [
   "/journey",
   "/workspace",
   "/projects",
-  "/blog",
-  "/blog/twentyfive",
-  "/blog/lookingbackatdsc",
 ];
 export const publicAssets = [
   "/advaith.JPG",
   "/portrait-sketch.jpg",
-  "/images/workspace.png",
+  "/images/workspace.jpg",
   "/images/logos/y0.svg",
   "/images/logos/figma.svg",
   "/images/logos/tinkerhub.svg",

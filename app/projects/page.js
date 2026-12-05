@@ -10,18 +10,18 @@ export const metadata = {
 export default function Projects() {
   return (
     <SiteFrame current="/projects">
-      <h1>Projects.</h1>
+      <h1>projects.</h1>
       {projectGroups
         .filter((group) => group.title === "Things I’ve built")
         .map(({ title, projects }) => (
-          <section className="portfolio-section" key={title}>
+          <section className="section" key={title}>
             <h2>{title}</h2>
             <ul className="project-grid">
               {projects.map(([name, description, href]) => (
                 <li key={name} className="project-card">
                   <h3>
                     {href ? (
-                      <a href={href}>
+                      <a href={href} className="ledger-link">
                         {name}
                         <ArrowUpRight size={15} aria-hidden="true" />
                       </a>
