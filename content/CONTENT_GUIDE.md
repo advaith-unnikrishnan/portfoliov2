@@ -10,7 +10,7 @@ Edit `content/site.js`. It contains public information only. Never store secrets
 
 Home copy lives in `app/page.js`; the shared header, nav (about, journey, workspace) and footer in `components/home/SiteFrame.js`. Journey entries live in `app/components/JourneyTimeline.js`. All styling is one system in `app/globals.css` (tokens at the top, light and dark). The site is lowercase by design (`.frame { text-transform: lowercase }`).
 
-The blog is hidden: `/blog` and its posts are out of `content/routing.mjs`, so they redirect home; the posts stay in `posts/`. To bring it back, add the routes to `publicPages` and link it from the nav. Adding a new public image requires adding it to `publicAssets`.
+The blog is public at `/blog`. Posts live in `posts/` as markdown; each new post needs its route added to `publicPages` in `content/routing.mjs`, and any images it uses added to `publicAssets`. Adding a new public image requires adding it to `publicAssets`.
 
 ## Analytics
 

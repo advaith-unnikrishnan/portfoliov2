@@ -35,13 +35,15 @@ const companies = [
   ],
 ];
 
+// Square marks in one tile size. Full-bleed app icons fill the tile;
+// the rest sit on white with padding.
 const companyLogos = {
-  Y0: "y0",
-  Figma: "figma",
-  "TinkerHub Foundation": "tinkerhub",
-  Hoppscotch: "hoppscotch",
-  Jigsawstack: "jigsawstack",
-  "Othor AI": "othor",
+  Y0: { file: "y0", bleed: true },
+  Figma: { file: "figma" },
+  "TinkerHub Foundation": { file: "tinkerhub" },
+  Hoppscotch: { file: "hoppscotch" },
+  Jigsawstack: { file: "jigsawstack", bleed: true },
+  "Othor AI": { file: "othor", bleed: true },
 };
 
 export default function About() {
@@ -90,14 +92,21 @@ export default function About() {
                 {entries.map(([name, href, role]) => (
                   <li key={name}>
                     <a href={href} className="ledger-link">
-                      <Image
-                        className="company-logo"
-                        src={`/images/logos/${companyLogos[name]}.svg`}
-                        alt=""
-                        width={28}
-                        height={28}
-                        unoptimized
-                      />
+                      <span
+                        className={
+                          companyLogos[name].bleed
+                            ? "company-logo is-bleed"
+                            : "company-logo"
+                        }
+                      >
+                        <Image
+                          src={`/images/logos/marks/${companyLogos[name].file}.svg`}
+                          alt=""
+                          width={40}
+                          height={40}
+                          unoptimized
+                        />
+                      </span>
                       {name === "Y0" ? "y0" : name}
                       <ArrowUpRight size={14} aria-hidden="true" />
                     </a>

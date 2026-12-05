@@ -26,7 +26,7 @@ And that’s what happened.
 
 ### First Call  
 
-September 5, 2020 — I still remember sharing my vision with the team. Honestly, I wasn’t even sure myself. But they never doubted me. Not once. They trusted me completely. And that trust was everything.  
+September 5, 2020. I still remember sharing my vision with the team. Honestly, I wasn’t even sure myself. But they never doubted me. Not once. They trusted me completely. And that trust was everything.  
 
 *Riya, Kevin, Navaneeth, Salman, Aswin, Sanna, Venkitesh, Kesia, Shahan, Meenakshy, Don, Amal* and many others. They put their heart into this journey with me. And because of them, we were able to make something beautiful.  
 

@@ -9,6 +9,7 @@ const pages = [
   { href: "/about", name: "about" },
   { href: "/journey", name: "journey" },
   { href: "/workspace", name: "workspace" },
+  { href: "/blog", name: "blog" },
 ];
 
 export default function SiteFrame({ current, children, home = false }) {

@@ -48,7 +48,16 @@ export default function Workspace() {
       items: [
         {
           name: "Arc",
-          description: "browser of choice",
+          description: (
+            <>
+              my browser for years. it shuts down on dec 22, so i’m trying{" "}
+              <a href="https://searchbrowser.app/">search</a>,{" "}
+              <a href="https://zen-browser.app/">zen</a> and{" "}
+              <a href="https://ardia.dev/">ardia</a>, but nothing truly
+              replaces it. i’ll miss one of the greatest products of the last
+              decade.
+            </>
+          ),
           link: "https://arc.net/",
         },
         {
@@ -57,14 +66,14 @@ export default function Workspace() {
           link: "https://figma.com",
         },
         {
-          name: "VS Code",
-          description: "Code editor",
-          link: "https://code.visualstudio.com/",
-        },
-        {
           name: "Notion",
           description: "Notetaking",
           link: "https://www.notion.so/",
+        },
+        {
+          name: "Granola",
+          description: "for notetaking",
+          link: "https://join.granola.ai/t/p66q2y2ydd",
         },
         {
           name: "Raycast",
@@ -77,10 +86,10 @@ export default function Workspace() {
           link: "https://refer.cal.com/iamadvaith",
         },
         {
-          name: "Loom",
+          name: "Cap",
           description:
-            "for async communication, helps a ton while working remotely",
-          link: "https://www.loom.com/",
+            "for async video, in place of loom; helps a ton while working remotely",
+          link: "https://go.cap.so/advaith",
         },
         {
           name: "Airtable",
@@ -89,8 +98,38 @@ export default function Workspace() {
         },
         {
           name: "Dub.co",
-          description: "url shortner of choice, good analytics",
-          link: "https://dub.co/",
+          description: "url shortener of choice, good analytics",
+          link: "https://refer.dub.co/advaith-u",
+        },
+      ],
+    },
+    {
+      category: "Work",
+      items: [
+        {
+          name: "Twenty",
+          description: "preferred crm",
+          link: "https://twenty.com/",
+        },
+        {
+          name: "Mattermost",
+          description: "for work communication",
+          link: "https://mattermost.com/",
+        },
+        {
+          name: "Vercel",
+          description: "for hosting",
+          link: "https://vercel.com/",
+        },
+        {
+          name: "Google Analytics",
+          description: "for analytics",
+          link: "https://analytics.google.com/",
+        },
+        {
+          name: "Clarity",
+          description: "for analytics",
+          link: "https://clarity.microsoft.com/",
         },
       ],
     },
@@ -110,42 +149,28 @@ export default function Workspace() {
       ],
     },
     {
-      category: "Learning",
-      items: [
-        {
-          name: "Framer",
-          description: "learning just for fun",
-          link: "https://www.framer.com/",
-        },
-        {
-          name: "Softr",
-          description: "to implement side project",
-          link: "https://www.softr.io/",
-        },
-      ],
-    },
-    {
       category: "AI Tools",
       items: [
+        {
+          name: "ChatGPT",
+          description: "for general-purpose tasks",
+          link: "https://chatgpt.com/",
+        },
+        {
+          name: "Claude",
+          description: "for coding",
+          link: "https://claude.ai/",
+        },
+        {
+          name: "Grok",
+          description:
+            "as my personal assistant; of the assistant bots, grok is the one that stood out",
+          link: "https://grok.com/",
+        },
         {
           name: "Cursor",
           description: "loving it so far, the code generation is pretty good",
           link: "https://www.cursor.com/",
-        },
-        {
-          name: "Warp",
-          description: "playing around, loving it so far",
-          link: "https://www.warp.dev/",
-        },
-        {
-          name: "Perplexity",
-          description: "search engine and for research",
-          link: "https://perplexity.ai/",
-        },
-        {
-          name: "ChatGPT",
-          description: "for general ai purpose",
-          link: "https://chatgpt.com/",
         },
         {
           name: "Voicenotes",

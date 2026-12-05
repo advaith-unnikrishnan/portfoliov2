@@ -7,9 +7,6 @@ const redirected = [
   "/unknown",
   "/unknown.html",
   "/blog/missing-article/",
-  "/blog",
-  "/blog/twentyfive",
-  "/blog/lookingbackatdsc",
   "/.env",
   "/posts/twentyfive.md",
   "/site.webmanifest",
@@ -38,6 +35,10 @@ for (const path of [
   "/",
   "/about",
   "/projects",
+  "/blog",
+  "/blog/twentyfive",
+  "/blog/lookingbackatdsc",
+  "/images/blog/graduation.jpg",
   "/journey",
   "/workspace",
   "/images/workspace.jpg",
@@ -59,7 +60,7 @@ for (const path of [
 for (const path of [
   "/api/test",
   "/api/weather",
-  "/_next/image?url=%2Fimages%2Fblog%2Fgraduation.jpg&w=640&q=75",
+  "/_next/image?url=%2Fimages%2Fspeaker.jpg&w=640&q=75",
 ]) {
   assert.ok(
     [400, 404].includes(
@@ -69,15 +70,13 @@ for (const path of [
   );
 }
 const sitemap = await (await fetch(base + "/sitemap.xml")).text();
-assert.equal((sitemap.match(/<loc>/g) || []).length, 5);
-assert.ok(!sitemap.includes("/blog"));
+assert.equal((sitemap.match(/<loc>/g) || []).length, 8);
 assert.ok(sitemap.includes("https://advaith.co/"));
 const html = await (await fetch(base)).text();
 assert.ok(html.includes("early-stage investments team at"));
 assert.ok(!html.includes("advaith@y0.co"), "Y0 work email must stay private");
 assert.ok(html.includes("mail@advaith.co"));
-assert.ok(!html.includes('href="/blog"'), "Blog links must stay hidden");
-for (const page of ["/journey", "/workspace"])
+for (const page of ["/journey", "/workspace", "/blog"])
   assert.ok(html.includes(`href="${page}"`), `${page} missing from nav`);
 assert.ok(!html.includes("India Regional Lead"));
 assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
