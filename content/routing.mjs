@@ -5,6 +5,7 @@ export const publicPages = [
   "/workspace",
   "/projects",
   "/blog",
+  "/blog/lookingback2026",
   "/blog/twentyfive",
   "/blog/lookingbackatdsc",
 ];

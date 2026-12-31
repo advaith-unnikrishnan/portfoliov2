@@ -755,6 +755,19 @@ strong {
 .post em {
   color: var(--muted);
 }
+/* Lines stressed in a post get a pencil stroke, one per line of text. */
+.post em strong,
+.post strong em {
+  color: var(--ink);
+  padding-bottom: 0.22em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath fill='%237a4a2c' d='M1 5.2C22 2.6 60 2 99 3.2C99.6 3.6 99 4.4 98 4.5C62 4 30 5 2 7.4C.6 7.2 .4 5.6 1 5.2Z'/%3E%3C/svg%3E") 0 100% / 100% 0.42em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+[data-theme="dark"] .post em strong,
+[data-theme="dark"] .post strong em {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath fill='%23dba77e' d='M1 5.2C22 2.6 60 2 99 3.2C99.6 3.6 99 4.4 98 4.5C62 4 30 5 2 7.4C.6 7.2 .4 5.6 1 5.2Z'/%3E%3C/svg%3E");
+}
 .post img {
   display: block;
   width: 100%;

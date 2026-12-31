@@ -1,6 +1,6 @@
 ---
 title: 'Looking back at a pit stop - turning 25!'
-# date: '2024-03-12'
+date: '2025-03-05'
 # tags: ['personal']
 excerpt: 'Career break, ups and downs, unlearning & reinvention'
 ---

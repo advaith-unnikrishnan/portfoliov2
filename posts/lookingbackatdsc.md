@@ -1,6 +1,6 @@
 ---
 title: 'Five years since DSC, a journey that changed everything'
-# date: '2024-03-12'
+date: '2025-09-05'
 # tags: ['personal']
 excerpt: 'Started with doubts but turned into one of the most defining chapters of my life'
 ---

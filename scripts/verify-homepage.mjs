@@ -36,6 +36,7 @@ for (const path of [
   "/about",
   "/projects",
   "/blog",
+  "/blog/lookingback2026",
   "/blog/twentyfive",
   "/blog/lookingbackatdsc",
   "/images/blog/graduation.jpg",
@@ -70,7 +71,7 @@ for (const path of [
   );
 }
 const sitemap = await (await fetch(base + "/sitemap.xml")).text();
-assert.equal((sitemap.match(/<loc>/g) || []).length, 8);
+assert.equal((sitemap.match(/<loc>/g) || []).length, 9);
 assert.ok(sitemap.includes("https://advaith.co/"));
 const html = await (await fetch(base)).text();
 assert.ok(html.includes("early-stage investments team at"));
