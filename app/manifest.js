@@ -6,8 +6,8 @@ export default function manifest() {
     description: c.site.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#f7f0e6",
-    theme_color: "#f7f0e6",
+    background_color: "#ffffff",
+    theme_color: "#ffffff",
     icons: [{ src: "/favicon.ico", sizes: "48x48", type: "image/x-icon" }],
   };
 }

@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import Showboxd from "../../components/home/Showboxd";
 import SiteFrame from "../../components/home/SiteFrame";
 import { projectGroups } from "../../content/projects";
 
@@ -10,7 +11,8 @@ export const metadata = {
 export default function Projects() {
   return (
     <SiteFrame current="/projects">
-      <h1>projects.</h1>
+      <h1>projects</h1>
+      <Showboxd />
       {projectGroups
         .filter((group) => group.title === "Things I’ve built")
         .map(({ title, projects }) => (

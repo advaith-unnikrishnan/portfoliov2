@@ -1,6 +1,5 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import BlogLayout from "../../components/BlogLayout";
+import ReadingBar from "../../../components/home/ReadingBar";
 import { getPostData, getSortedPostsData } from "../../../lib/posts";
 
 export async function generateStaticParams() {
@@ -20,9 +19,7 @@ export default async function Post({ params }) {
   const postData = await getPostData(params.id);
   return (
     <BlogLayout>
-      <Link href="/blog" className="back-link">
-        <ArrowLeft size={15} aria-hidden="true" /> all posts
-      </Link>
+      <ReadingBar minutes={postData.minutes} />
       <article className="post">
         <h1>{postData.title}</h1>
         <div dangerouslySetInnerHTML={{ __html: postData.contentHtml }} />

@@ -10,7 +10,7 @@ export const siteConfig = {
   profile: {
     name: "Advaith U",
     headline: "Early-stage investments at Y0",
-    portrait: "/portrait-sketch.jpg",
+    portrait: "/portrait-pencil.webp",
     portraitAlt:
       "Pencil drawing of Advaith U, smiling with his hands together",
     location: "Trivandrum, Kerala",

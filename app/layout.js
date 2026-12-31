@@ -1,23 +1,24 @@
 import "./globals.css";
-import { Libre_Franklin, Source_Serif_4 } from "next/font/google";
+import { Anek_Latin, Anek_Malayalam } from "next/font/google";
 import SiteAnalytics from "../components/home/SiteAnalytics";
 import { siteConfig as c } from "../content/site";
-const serif = Source_Serif_4({
+// One family in two scripts, so advaith and അദ്വൈത് are drawn by the same hand.
+const latin = Anek_Latin({
   subsets: ["latin"],
-  axes: ["opsz"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
+  axes: ["wdth"],
+  variable: "--font-latin",
   display: "swap",
 });
-const sans = Libre_Franklin({
-  subsets: ["latin"],
-  variable: "--font-sans",
+const malayalam = Anek_Malayalam({
+  subsets: ["malayalam"],
+  axes: ["wdth"],
+  variable: "--font-malayalam",
   display: "swap",
 });
 export const viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f0e6" },
-    { media: "(prefers-color-scheme: dark)", color: "#191613" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#11131f" },
   ],
 };
 export const metadata = {
@@ -50,7 +51,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${serif.variable} ${sans.variable}`}
+      className={`${latin.variable} ${malayalam.variable}`}
       suppressHydrationWarning
     >
       <head>

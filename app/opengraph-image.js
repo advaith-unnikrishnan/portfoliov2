@@ -8,8 +8,8 @@ export default function Image() {
     (
       <div
         style={{
-          background: "#f7f0e6",
-          color: "#2a2622",
+          background: "#ffffff",
+          color: "#18181c",
           width: "100%",
           height: "100%",
           display: "flex",
@@ -21,7 +21,7 @@ export default function Image() {
         <div style={{ fontSize: 25 }}>advaith.co</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
-            style={{ fontSize: 105, color: "#2a2622", letterSpacing: "-4px" }}
+            style={{ fontSize: 105, color: "#18181c", letterSpacing: "-4px" }}
           >
             {c.profile.name.toLowerCase()}
           </div>
@@ -32,7 +32,7 @@ export default function Image() {
         <div
           style={{
             fontSize: 24,
-            borderTop: "1px solid #e0d3c0",
+            borderTop: "2px solid #18181c",
             paddingTop: 25,
           }}
         >

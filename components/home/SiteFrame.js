@@ -25,7 +25,7 @@ export default function SiteFrame({ current, children, home = false }) {
           aria-current={current === "/" ? "page" : undefined}
           translate="no"
         >
-          advaith u<span aria-hidden="true">.</span>
+          advaith u
         </Link>
         <nav aria-label="Main" className="site-nav">
           {pages.map(({ href, name }) => (

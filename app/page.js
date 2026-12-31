@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import SiteFrame from "../components/home/SiteFrame";
 import TrackedLink from "../components/home/TrackedLink";
@@ -11,7 +10,7 @@ export default function Page() {
     "@type": "Person",
     name: c.profile.name,
     url: c.site.url,
-    image: `${c.site.url}${c.profile.portrait}`,
+    image: `${c.site.url}/portrait-sketch.jpg`,
     jobTitle: "Early-stage investments",
     worksFor: {
       "@type": "Organization",
@@ -24,14 +23,12 @@ export default function Page() {
     <>
       <SiteFrame current="/" home>
         <section className="intro" aria-labelledby="intro-title">
-          <p className="eyebrow" data-enter>
-            early-stage investments
-            <span aria-hidden="true"> · </span>
-            <span translate="no">y0</span>
-          </p>
           <h1 id="intro-title" data-enter>
             hey, i’m advaith.
           </h1>
+          <p className="say" data-enter>
+            [ad-vay-th] <span lang="ml">അദ്വൈത്</span>
+          </p>
           <p className="lead" data-enter>
             i’m on the early-stage investments team at{" "}
             <span translate="no">y0</span>. i meet founders at the pre-seed
@@ -44,7 +41,7 @@ export default function Page() {
               id="home_fund_application"
               kind="application"
             >
-              apply for funding <ArrowUpRight size={17} aria-hidden="true" />
+              apply for funding
             </TrackedLink>
             <TrackedLink
               className="button button-quiet"
@@ -52,7 +49,7 @@ export default function Page() {
               id="explore_y0"
               kind="outbound"
             >
-              explore y0 <ArrowUpRight size={17} aria-hidden="true" />
+              explore y0
             </TrackedLink>
           </div>
           <p className="aside" data-enter>
@@ -69,13 +66,13 @@ export default function Page() {
             .
           </p>
         </section>
-        <figure className="portrait" data-enter>
+        <figure className="portrait">
           <Image
             src={c.profile.portrait}
             alt={c.profile.portraitAlt}
-            width={1005}
-            height={1100}
-            sizes="(max-width: 720px) 78vw, 420px"
+            width={780}
+            height={1003}
+            sizes="(max-width: 860px) 82vw, 500px"
             priority
           />
         </figure>

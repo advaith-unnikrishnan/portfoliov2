@@ -30,7 +30,7 @@ export default function ThemeToggle() {
     document
       .querySelectorAll('meta[name="theme-color"]')
       .forEach((meta) =>
-        meta.setAttribute("content", next === "dark" ? "#191613" : "#f7f0e6"),
+        meta.setAttribute("content", next === "dark" ? "#11131f" : "#ffffff"),
       );
     try {
       localStorage.setItem("theme", next);

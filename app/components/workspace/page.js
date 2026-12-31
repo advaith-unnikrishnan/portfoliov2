@@ -183,7 +183,7 @@ export default function Workspace() {
 
   return (
     <SiteFrame current="/workspace">
-      <h1>workspace.</h1>
+      <h1>workspace</h1>
       <p className="lead">
         my desk, and the tools i use to work, record and make things.
       </p>

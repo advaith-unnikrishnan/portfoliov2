@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SiteFrame from "../../components/home/SiteFrame";
 import { siteConfig as c } from "../../content/site";
@@ -46,10 +47,16 @@ const companyLogos = {
   "Othor AI": { file: "othor", bleed: true },
 };
 
+const built = [
+  ["Showboxd", "Every film and show I watch, kept as a ticket"],
+  ["Kurious Kathakal", "A podcast with people building in Kerala"],
+  ["Grado", "Color grade an image from a reference image"],
+];
+
 export default function About() {
   return (
     <SiteFrame current="/about">
-      <h1>about me.</h1>
+      <h1>about me</h1>
       <p className="page-meta">{c.profile.location}</p>
       <p className="lead">
         i’m an engineer by degree, but i’m a{" "}
@@ -171,6 +178,22 @@ export default function About() {
             building things and made me a maker.
           </li>
         </ul>
+      </section>
+      <section className="section">
+        <h2>A few things I built along the way</h2>
+        <ul className="built">
+          {built.map(([name, description]) => (
+            <li key={name}>
+              <Link href="/projects">
+                <strong>{name}</strong>
+                <span>{description}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link className="button button-quiet" href="/projects">
+          see all projects
+        </Link>
       </section>
     </SiteFrame>
   );

@@ -12,14 +12,23 @@ export default function Blog() {
 
   return (
     <BlogLayout>
-      <h1>blog.</h1>
+      <h1>blog</h1>
       <p className="lead">notes on the road so far: communities, career breaks and turning points.</p>
       <ol className="post-list">
         {posts.map((post) => (
           <li key={post.id}>
             <Link href={`/blog/${post.id}`} className="post-link">
-              <h2>{post.title}</h2>
-              {post.excerpt && <p>{post.excerpt}</p>}
+              <time dateTime={post.date}>
+                {new Date(post.date).toLocaleDateString("en-US", {
+                  month: "short",
+                  year: "numeric",
+                  timeZone: "UTC",
+                })}
+              </time>
+              <div>
+                <h2>{post.title}</h2>
+                {post.excerpt && <p>{post.excerpt}</p>}
+              </div>
             </Link>
           </li>
         ))}

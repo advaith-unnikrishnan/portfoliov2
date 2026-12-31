@@ -5,12 +5,17 @@ export const publicPages = [
   "/workspace",
   "/projects",
   "/blog",
+  "/blog/lookingback2026",
   "/blog/twentyfive",
   "/blog/lookingbackatdsc",
 ];
 export const publicAssets = [
   "/advaith.JPG",
   "/portrait-sketch.jpg",
+  "/portrait-pencil.webp",
+  "/images/showboxd/with-love.webp",
+  "/images/showboxd/vaazha-2.webp",
+  "/images/showboxd/spider-man.webp",
   "/images/workspace.jpg",
   "/images/blog/graduation.jpg",
   "/images/logos/marks/y0.svg",

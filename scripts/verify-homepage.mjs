@@ -36,6 +36,7 @@ for (const path of [
   "/about",
   "/projects",
   "/blog",
+  "/blog/lookingback2026",
   "/blog/twentyfive",
   "/blog/lookingbackatdsc",
   "/images/blog/graduation.jpg",
@@ -45,6 +46,8 @@ for (const path of [
   "/favicon.ico",
   "/advaith.JPG",
   "/portrait-sketch.jpg",
+  "/portrait-pencil.webp",
+  "/images/showboxd/with-love.webp",
   "/apple-touch-icon.png",
   "/robots.txt",
   "/sitemap.xml",
@@ -70,7 +73,7 @@ for (const path of [
   );
 }
 const sitemap = await (await fetch(base + "/sitemap.xml")).text();
-assert.equal((sitemap.match(/<loc>/g) || []).length, 8);
+assert.equal((sitemap.match(/<loc>/g) || []).length, 9);
 assert.ok(sitemap.includes("https://advaith.co/"));
 const html = await (await fetch(base)).text();
 assert.ok(html.includes("early-stage investments team at"));
@@ -93,6 +96,11 @@ assert.ok(!html.includes("Analytics preferences"));
 assert.ok(!html.includes("clarity.ms"));
 assert.ok(html.includes("https://advaithu.substack.com/"));
 assert.ok(html.includes("Switch to dark mode"));
+assert.ok(!html.includes("showboxd"), "Showboxd belongs on /projects");
+const projects = await (await fetch(base + "/projects")).text();
+assert.ok(projects.includes("https://showboxd.advaith.co"));
+const about = await (await fetch(base + "/about")).text();
+assert.ok(about.includes('href="/projects"'));
 console.log(
   `PASS: ${redirected.length} paths × 3 request types, public pages and assets, API/image isolation, sitemap and metadata`,
 );
